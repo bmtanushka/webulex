@@ -43,6 +43,7 @@ $industries = content('industries');
       <ul role="list">
         <li><a href="/how-we-work">How we work</a></li>
         <li><a href="/about">About</a></li>
+        <li><a href="/about#team">Our team</a></li>
         <li><a href="/blog">Blog</a></li>
         <li><a href="/contact">Contact</a></li>
         <li><a href="/free-consultation">Free consultation</a></li>
