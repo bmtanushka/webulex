@@ -85,18 +85,40 @@ $values = [
   </div>
 </section>
 
-<?php if (feature('SHOW_TEAM')): ?>
-<section class="section" aria-labelledby="team-title">
+<?php $team = is_file(APP_ROOT . '/content/team.php') ? content('team') : []; ?>
+<?php if ($team): ?>
+<section class="section" id="team" aria-labelledby="team-title">
   <div class="container">
-    <?= partial('section-heading', ['kicker' => 'Team', 'title' => 'The people behind Webulex', 'id' => 'team-title']) ?>
-    <?php /* TODO(owner): founder and team details. Add to content/team.php and set SHOW_TEAM => true. */ ?>
+    <?= partial('section-heading', ['kicker' => 'Our team', 'title' => 'Leadership', 'id' => 'team-title']) ?>
     <div class="grid grid--3">
-      <?php foreach ((array) (is_file(APP_ROOT . '/content/team.php') ? content('team') : []) as $m): ?>
-        <article class="card team-card"><h3><?= e($m['name']) ?></h3><p class="team-card__role"><?= e($m['role']) ?></p><p><?= e($m['bio']) ?></p></article>
+      <?php foreach ($team as $m): ?>
+        <article class="card team-card" data-reveal>
+          <div class="team-card__head">
+            <span class="team-card__avatar" aria-hidden="true"><?= e(implode('', array_map(static fn(string $w): string => mb_substr($w, 0, 1), array_slice(explode(' ', $m['name']), 0, 2)))) ?></span>
+            <div>
+              <h3 class="team-card__name"><?= e($m['name']) ?></h3>
+              <p class="team-card__role"><?= e($m['role']) ?></p>
+            </div>
+          </div>
+          <ul class="team-card__contact" role="list">
+            <?php if (!empty($m['email'])): ?><li><?= icon('mail') ?><a href="mailto:<?= e($m['email']) ?>"><?= e($m['email']) ?></a></li><?php endif; ?>
+            <?php if (!empty($m['phone_e164'])): ?><li><?= icon('phone') ?><a href="tel:<?= e($m['phone_e164']) ?>"><?= e($m['phone_display']) ?></a></li><?php endif; ?>
+            <?php if (!empty($m['location'])): ?><li><?= icon('map-pin') ?><span><?= e($m['location']) ?></span></li><?php endif; ?>
+          </ul>
+        </article>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
+<?php
+$GLOBALS['page_meta']['schema'][] = [
+    '@context' => 'https://schema.org',
+    '@graph' => array_map(static fn(array $m): array => [
+        '@type' => 'Person', 'name' => $m['name'], 'jobTitle' => $m['role'],
+        'worksFor' => ['@id' => absolute_url('/') . '#organization'],
+    ], $team),
+];
+?>
 <?php endif; ?>
 
 <?= partial('cta-band', ['page' => 'about']) ?>

@@ -69,7 +69,7 @@ The forms are built and tested in test mode. Each feature switches on as soon as
 ## 6. Trust content (hidden until supplied)
 
 - [ ] **Testimonials, client logos or case studies**, with permission. Then set `SHOW_TESTIMONIALS => true`. → `public_html/content/testimonials.php`
-- [ ] **Founder / team bio and photo** for the About page (optional). Add `public_html/content/team.php` and set `SHOW_TEAM => true`.
+- [x] **Team:** Tanushka Balasooriya (CTO) is shown on the About page (`/about#team`). Add more people, a photo or a short bio in `public_html/content/team.php`.
 
 ## 7. Legal
 

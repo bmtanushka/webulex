@@ -9,7 +9,6 @@ return [
 
     // Feature flags (keep false until the owner supplies real content)
     'SHOW_TESTIMONIALS' => false,
-    'SHOW_TEAM' => false,
     'SHOW_PRICES' => false,
     'SHOW_DRAFTS' => false,        // true locally: list draft blog posts on /blog
     'LEGAL_REVIEWED' => false,     // true once a lawyer has approved the legal pages (removes the draft notice)
